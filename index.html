@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jvj 公司簡報</title>
+<style>
+  :root{
+    --bg:#0f1221; --card:#181c31; --ink:#eef1ff; --muted:#aab1d6;
+    --accent:#7cf0c5; --accent2:#7db7ff; --warm:#ffd37a; --line:#2a2f4a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#2a2f5a 0%,transparent 60%),var(--bg);color:var(--ink);}
+  .deck{max-width:1100px;margin:0 auto;padding:24px;}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#0b1020;font-weight:900;font-size:20px;}
+  .brand h1{margin:0;font-size:22px;letter-spacing:.5px;}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:13px;}
+  .controls{display:flex;gap:8px;align-items:center;}
+  button{background:#232848;color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:10px;cursor:pointer;font-size:14px;}
+  button:hover{border-color:#4a5285}
+  .counter{color:var(--muted);font-size:14px;min-width:72px;text-align:center;}
+  .slide{display:none;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),var(--card);border:1px solid var(--line);border-radius:24px;padding:44px 44px 36px;min-height:620px;box-shadow:0 20px 60px rgba(0,0,0,.25);position:relative;overflow:hidden;}
+  .slide.active{display:block;}
+  .kicker{display:inline-block;color:var(--accent);font-weight:700;font-size:14px;letter-spacing:1px;margin-bottom:14px;}
+  h2{margin:0 0 18px;font-size:42px;line-height:1.25;}
+  .lead{font-size:22px;line-height:1.8;color:#dce3ff;max-width:860px;margin:0 0 24px;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;}
+  .grid.two{grid-template-columns:repeat(2,1fr);}
+  .box{background:#12162a;border:1px solid var(--line);border-radius:16px;padding:20px;}
+  .box h3{margin:0 0 8px;font-size:20px;color:#fff;}
+  .box p,.box li{color:var(--muted);line-height:1.75;font-size:16px;margin:0;}
+  .box ul{margin:0;padding-left:20px;}
+  .tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px;}
+  .tag.now{background:rgba(124,240,197,.15);color:var(--accent);}
+  .tag.next{background:rgba(255,211,122,.15);color:var(--warm);}
+  .flow{display:flex;gap:0;align-items:stretch;margin-top:28px;flex-wrap:wrap;}
+  .step{flex:1;min-width:180px;background:#12162a;border:1px solid var(--line);border-radius:16px;padding:20px;position:relative;}
+  .step .num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#0b1020;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:12px;}
+  .step h3{margin:0 0 8px;font-size:18px;}
+  .step p{margin:0;color:var(--muted);line-height:1.7;font-size:15px;}
+  .arrow{display:grid;place-items:center;color:var(--accent2);font-size:28px;padding:0 10px;min-width:36px;}
+  .big-quote{font-size:30px;line-height:1.7;color:#f3f5ff;max-width:900px;margin:10px 0 24px;padding-left:22px;border-left:4px solid var(--accent);}
+  .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .pill{background:#1e2342;border:1px solid #3a4068;color:#dbe2ff;padding:10px 16px;border-radius:999px;font-size:15px;}
+  .highlight{color:var(--accent);font-weight:700;}
+  .highlight-warm{color:var(--warm);font-weight:700;}
+  .footer-note{position:absolute;bottom:22px;left:44px;right:44px;color:#7f87ad;font-size:13px;line-height:1.6;}
+  .split{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start;}
+  .metric{font-size:44px;font-weight:900;color:var(--accent);line-height:1;margin-bottom:6px;}
+  .metric-label{color:var(--muted);font-size:14px;}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;}
+  .metric-box{background:#12162a;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;}
+  @media (max-width:800px){
+    .slide{padding:28px 22px;min-height:auto;padding-bottom:60px;}
+    h2{font-size:30px;} .lead{font-size:18px;} .grid,.grid.two,.split,.metrics{grid-template-columns:1fr;}
+    .arrow{transform:rotate(90deg);padding:4px 0;} .footer-note{position:static;margin-top:24px;}
+  }
+  @media print{
+    body{background:#fff;} .controls{display:none;}
+    .slide{display:block !important;break-after:page;min-height:0;box-shadow:none;border:1px solid #ccc;margin-bottom:16px;}
+    .footer-note{position:static;margin-top:24px;}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">J</div>
+      <div>
+        <h1>Jvj 一人 AI 遊戲公司</h1>
+        <p>公司簡報</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="prev" type="button">上一頁</button>
+      <div class="counter"><span id="cur">1</span> / <span id="total">6</span></div>
+      <button id="next" type="button">下一頁</button>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <section class="slide active">
+    <div class="kicker">COMPANY INTRO</div>
+    <h2>Jvj：一個人加 AI，<br>做出讓人想再玩一下的小遊戲</h2>
+    <p class="lead">Jvj 是一間一人 AI 遊戲公司。老闆負責決定「什麼好玩、什麼該做」，AI 負責把想法快速做成真的可以玩的遊戲。</p>
+    <div class="pill-row">
+      <span class="pill">一人公司</span>
+      <span class="pill">AI 協作製作</span>
+      <span class="pill">手機可玩網頁遊戲</span>
+      <span class="pill">小而快的試玩迭代</span>
+    </div>
+    <div class="footer-note">提示：可用鍵盤左右鍵翻頁，也可直接列印成 PDF。</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <div class="kicker">THE PROBLEM</div>
+    <h2>我們服務的人</h2>
+    <p class="big-quote">「像我一樣，在等公車、上廁所、休息時，想拿手機玩一下，但又不想耽誤正事的人。」</p>
+    <div class="grid">
+      <div class="box">
+        <h3>他們要的是</h3>
+        <p>不用安裝、打開就能玩、一關一兩分鐘，玩完有放鬆感，不會拖太久。</p>
+      </div>
+      <div class="box">
+        <h3>他們不想要</h3>
+        <p>太長的教學、太重的下載、太花時間的關卡，或玩完只覺得浪費時間。</p>
+      </div>
+      <div class="box">
+        <h3>Jvj 的做法</h3>
+        <p>把遊戲做成最輕的形式：一個手機打得開的網頁檔，隨手就能玩一局。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <div class="kicker">HOW IT WORKS</div>
+    <h2>公司的運作方式</h2>
+    <p class="lead">核心不是一次做一個大遊戲，而是用很小的成本，持續產生新點子、快速試玩、留下真正好玩的版本。</p>
+    <div class="flow">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>定時生成小遊戲</h3>
+        <p>AI 持續產出新的小遊戲原型，題材小、做得快、好測試。</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>老闆親自試玩</h3>
+        <p>由老闆實際玩過，判斷好不好玩、會不會玩太久、值不值得繼續。</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>收集玩家回饋</h3>
+        <p>把覺得不錯的版本拿給周圍的人玩，收集星等與文字回饋。</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="num">4</div>
+        <h3>上架好作品</h3>
+        <p>把真的受歡迎的版本上架，累積可長期被遊玩的作品，製造被動收入。</p>
+      </div>
+    </div>
+    <div class="footer-note">這一頁是公司運作的願景與流程：先用小成本試玩篩選，再把驗證過的作品放大。</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <div class="kicker">WHAT WE HAVE NOW</div>
+    <h2>目前已經做出來的東西</h2>
+    <div class="grid two">
+      <div class="box">
+        <span class="tag now">已完成</span>
+        <h3>星星快遞（可玩的網頁遊戲）</h3>
+        <ul>
+          <li>手機打開就能玩，不用安裝、不用網路</li>
+          <li>三個關卡：30 / 40 / 50 顆星星</li>
+          <li>左右滑動接星星，接到炸彈會扣心</li>
+          <li>老闆已親自試玩三關，約 3 到 4 分鐘</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="tag now">已完成</span>
+        <h3>客人回饋頁</h3>
+        <ul>
+          <li>可選 1 到 4 顆星</li>
+          <li>可填文字回饋</li>
+          <li>一鍵複製回饋內容，方便回傳</li>
+          <li>用來驗證「玩家真的覺得好玩嗎」</li>
+        </ul>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric-box">
+        <div class="metric">3</div>
+        <div class="metric-label">已做出的關卡數</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric">3-4 分</div>
+        <div class="metric-label">完整試玩時間</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric">1 個人 + AI</div>
+        <div class="metric-label">完成製作與迭代</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <div class="kicker">WHY THIS MODEL</div>
+    <h2>為什麼這樣做有機會</h2>
+    <div class="grid">
+      <div class="box">
+        <h3>製作成本低</h3>
+        <p>小遊戲規模小、做得快，一個人加 AI 就能持續產出，不需要大團隊。</p>
+      </div>
+      <div class="box">
+        <h3>試錯速度快</h3>
+        <p>先做出可玩的版本，老闆馬上試玩，不好玩就不繼續，把時間留給有感覺的點子。</p>
+      </div>
+      <div class="box">
+        <h3>可累積的收入</h3>
+        <p>每個被驗證過的好玩小遊戲，都有機會上架後持續被人遊玩，慢慢累積成被動收入。</p>
+      </div>
+    </div>
+    <div class="box" style="margin-top:16px;">
+      <span class="tag next">下一步</span>
+      <h3>從「做出一個」到「穩定產出一批」</h3>
+      <p>把這次做星星快遞的流程固定下來：定時產生新遊戲、老闆試玩篩選、收回饋、再把通過的作品上架。重點不是賭一個大作，而是持續找到小而好玩的作品。</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <div class="kicker">ONE-LINE VISION</div>
+    <h2>Jvj 的一句話願景</h2>
+    <p class="big-quote">定時生成小遊戲給老闆試玩，<br>覺得不錯就上架，<br>讓好玩的點子慢慢變成被動收入。</p>
+    <div class="split">
+      <div class="box">
+        <h3>老闆負責</h3>
+        <p>決定什麼值得做、什麼真的好玩、什麼可以交給客人。</p>
+      </div>
+      <div class="box">
+        <h3>AI 負責</h3>
+        <p>快速把點子做成可玩的版本，讓公司可以一直試、一直出新東西。</p>
+      </div>
+    </div>
+    <div class="footer-note">Jvj 一人 AI 遊戲公司｜目前已有可玩成品：星星快遞</div>
+  </section>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const cur = document.getElementById('cur');
+  const totalEl = document.getElementById('total');
+  totalEl.textContent = total;
+  let idx = 0;
+  function show(i){
+    idx = (i + total) % total;
+    slides.forEach((s, n) => s.classList.toggle('active', n === idx));
+    cur.textContent = idx + 1;
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('next').addEventListener('click', () => show(idx + 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') { e.preventDefault(); show(0); }
+    if (e.key === 'End') { e.preventDefault(); show(total - 1); }
+  });
+</script>
+</body>
+</html>
