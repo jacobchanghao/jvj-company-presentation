@@ -5,7 +5,1712 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jvj 公司簡報</title>
 <style>
-  :root{
+  :r<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jvj 公司簡報｜Jvj 一人 AI 遊戲公司</title>
+  <style>
+    /* =========================================
+       1. 設計系統與色彩變數 (Design Tokens)
+       ========================================= */
+    :root {
+      --bg: #0f1221;
+      --card: #181c31;
+      --box-bg: #12162a;
+      --ink: #eef1ff;
+      --muted: #aab1d6;
+      --accent: #7cf0c5;
+      --accent2: #7db7ff;
+      --warm: #ffd37a;
+      --danger: #ff7b89;
+      --line: #2a2f4a;
+      --line-hover: #464f7d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(1100px 560px at 8% -10%, rgba(74, 88, 168, 0.35) 0%, transparent 60%),
+        radial-gradient(900px 500px at 92% 110%, rgba(124, 240, 197, 0.1) 0%, transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       2. 主容器與頂部導覽列
+       ========================================= */
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      padding: 14px 24px 12px;
+      display: flex;
+      flex-direction: column;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      flex: 0 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: grid;
+      place-items: center;
+      color: #0b1020;
+      font-weight: 900;
+      font-size: 22px;
+      box-shadow: 0 4px 18px rgba(124, 240, 197, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button, select.toc-select {
+      background: #222746;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    button:hover, select.toc-select:hover {
+      border-color: var(--line-hover);
+      background: #2a3157;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    select.toc-select {
+      max-width: 210px;
+      padding-right: 26px;
+      text-overflow: ellipsis;
+    }
+
+    .counter {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      min-width: 60px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 強調按鈕 */
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0b1020;
+      border: none;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      box-shadow: 0 6px 20px rgba(124, 240, 197, 0.22);
+    }
+
+    .btn-accent:hover {
+      background: linear-gradient(135deg, #8ff6cf, #90c3ff);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(124, 240, 197, 0.32);
+    }
+
+    /* =========================================
+       3. 頂部進度條
+       ========================================= */
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      flex: 0 0 auto;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 9.09%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px rgba(124, 240, 197, 0.45);
+    }
+
+    /* =========================================
+       4. 投影片卡片與切換動畫
+       ========================================= */
+    .slides-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 40%),
+        var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px 48px 50px;
+      min-height: 0;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: slideFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slide.demo-slide {
+      padding: 26px 44px 26px;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================
+       5. 排版與元件樣式
+       ========================================= */
+    .kicker {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(25px, 3vw, 38px);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .lead {
+      font-size: clamp(15px, 1.45vw, 19px);
+      line-height: 1.7;
+      color: #dce3ff;
+      max-width: 900px;
+      margin: 0 0 18px;
+    }
+
+    .big-quote {
+      font-size: clamp(20px, 2.2vw, 28px);
+      line-height: 1.65;
+      color: #f3f5ff;
+      max-width: 940px;
+      margin: 8px 0 22px;
+      padding: 4px 0 4px 22px;
+      border-left: 4px solid var(--accent);
+      font-weight: 600;
+    }
+
+    /* 網格系統 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    /* 內容區塊 */
+    .box {
+      background: var(--box-bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: border-color 0.2s ease;
+    }
+
+    .box:hover {
+      border-color: #3a4269;
+    }
+
+    .box.warm-accent {
+      border-color: rgba(255, 211, 122, 0.45);
+      background: linear-gradient(135deg, rgba(255, 211, 122, 0.06), var(--box-bg) 60%);
+    }
+
+    .box h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .box p, .box li {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .box ul {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+
+    .box li + li {
+      margin-top: 5px;
+    }
+
+    /* 標籤 */
+    .tag {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .tag.now {
+      background: rgba(124, 240, 197, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(124, 240, 197, 0.25);
+    }
+
+    .tag.next {
+      background: rgba(255, 211, 122, 0.15);
+      color: var(--warm);
+      border: 1px solid rgba(255, 211, 122, 0.25);
+    }
+
+    .tag.danger {
+      background: rgba(255, 123, 137, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(255, 123, 137, 0.25);
+    }
+
+    /* 膠囊標籤列 */
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .pill {
+      background: #1e2342;
+      border: 1px solid #3a4068;
+      color: #dbe2ff;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* 四步驟流程 */
+    .flow {
+      display: flex;
+      gap: 0;
+      align-items: stretch;
+      margin-top: 20px;
+    }
+
+    .step {
+      flex: 1 1 0;
+      background: var(--box-bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .step .num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0b1020;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #fff;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .arrow {
+      display: grid;
+      place-items: center;
+      color: var(--accent2);
+      font-size: 24px;
+      font-weight: 700;
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    /* 數據指標 */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .metric-box {
+      background: var(--box-bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .metric {
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* 頁尾註記 */
+    .footer-note {
+      position: absolute;
+      bottom: 16px;
+      left: 48px;
+      right: 48px;
+      color: #848db8;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       6. Slide 7 實機遊玩展示 (Live Demo) 專屬樣式
+       ========================================= */
+    .demo-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 40px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 直立式手機外框 */
+    .phone-frame {
+      position: relative;
+      height: min(60vh, 490px);
+      aspect-ratio: 9 / 19.5;
+      background: #0a0d1a;
+      border-radius: 34px;
+      padding: 10px;
+      border: 2px solid #3c456e;
+      box-shadow:
+        0 0 0 3px #14182b,
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(124, 240, 197, 0.14);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .phone-frame.drag-over {
+      border-color: var(--accent);
+      box-shadow:
+        0 0 0 3px rgba(124, 240, 197, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 42px rgba(124, 240, 197, 0.35);
+    }
+
+    /* 頂部聽筒／前鏡頭膠囊 */
+    .phone-notch {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34%;
+      height: 16px;
+      background: #090b14;
+      border-radius: 999px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 6px;
+      pointer-events: none;
+    }
+
+    .phone-notch::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #4a639e, #12172b);
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0b1024;
+    }
+
+    .phone-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #0b1024;
+    }
+
+    /* 找不到 video_1.mp4 時的智慧預覽畫布層 */
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: #0b1024;
+      z-index: 4;
+    }
+
+    .video-fallback.visible {
+      display: flex;
+    }
+
+    .video-fallback canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .fallback-overlay {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 12px;
+      background: rgba(15, 18, 33, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(124, 240, 197, 0.35);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fallback-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0b1020;
+      border: none;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .fallback-btn:hover {
+      background: linear-gradient(135deg, #91f7d2, #94c5ff);
+    }
+
+    .fallback-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* 手機下方迷你控制列 */
+    .video-toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0.95;
+    }
+
+    .video-toolbar.hidden {
+      display: none;
+    }
+
+    .mini-btn {
+      background: #1d223f;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent2);
+      background: #252c52;
+    }
+
+    /* 右欄亮點卡片 */
+    .demo-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .demo-info h2 {
+      margin-bottom: 10px;
+    }
+
+    .demo-info .lead {
+      margin-bottom: 14px;
+      font-size: clamp(14px, 1.3vw, 17px);
+    }
+
+    .highlight-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .highlight-card {
+      background: var(--box-bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .highlight-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(124, 240, 197, 0.14);
+      border: 1px solid rgba(124, 240, 197, 0.28);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .highlight-card h3 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .highlight-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* =========================================
+       7. 底部頁碼圓點導覽
+       ========================================= */
+    .dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex: 0 0 auto;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #2e3559;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot:hover {
+      background: #4e5991;
+    }
+
+    .dot.active {
+      width: 28px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    /* =========================================
+       8. 響應式設計 (手機與平板)
+       ========================================= */
+    @media (max-width: 960px) {
+      .flow {
+        flex-direction: column;
+      }
+      .arrow {
+        transform: rotate(90deg);
+        padding: 4px 0;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .demo-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .phone-frame {
+        height: min(56vh, 430px);
+      }
+      .slide.demo-slide.active {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .deck {
+        padding: 10px 14px 10px;
+      }
+      .brand h1 {
+        font-size: 17px;
+      }
+      .logo {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+      }
+      .controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      button, select.toc-select {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+      select.toc-select {
+        max-width: 135px;
+      }
+      .slide, .slide.demo-slide {
+        padding: 22px 18px 26px;
+        border-radius: 18px;
+      }
+      .slide.active {
+        justify-content: flex-start;
+      }
+      .grid, .grid.two, .split, .metrics {
+        grid-template-columns: 1fr;
+      }
+      .footer-note {
+        position: static;
+        margin-top: 20px;
+      }
+    }
+
+    /* =========================================
+       9. 列印與匯出 PDF 樣式
+       ========================================= */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        height: auto;
+        overflow: visible;
+        background: #0f1221 !important;
+      }
+      .deck {
+        height: auto;
+        width: 100%;
+        padding: 0;
+        display: block;
+      }
+      .top, .progress-track, .dots, .video-toolbar, .fallback-overlay, .btn-accent {
+        display: none !important;
+      }
+      .slides-viewport {
+        display: block;
+      }
+      .slide {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        break-after: page;
+        page-break-after: always;
+        min-height: 92vh;
+        margin-bottom: 0;
+        box-shadow: none;
+        border: 1px solid var(--line);
+        overflow: visible;
+        animation: none !important;
+      }
+      .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .footer-note {
+        position: static;
+        margin-top: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+  <!-- 頂部導覽列 -->
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">J</div>
+      <div>
+        <h1>Jvj 一人 AI 遊戲公司</h1>
+        <p>公司簡報｜一人＋AI 敏捷遊戲工坊</p>
+      </div>
+    </div>
+    <nav class="controls" aria-label="簡報控制列">
+      <select id="toc" class="toc-select" aria-label="快速跳頁目錄">
+        <option value="0">1. 公司簡介</option>
+        <option value="1">2. 我們服務的人</option>
+        <option value="2">3. 公司的運作方式</option>
+        <option value="3">4. 誰做哪一段</option>
+        <option value="4">5. 兩道品質門檻</option>
+        <option value="5">6. 目前已完成的東西</option>
+        <option value="6">7. 實機遊玩展示（影片）</option>
+        <option value="7">8. 通路與變現模式</option>
+        <option value="8">9. 誠實盤點與風險</option>
+        <option value="9">10. 90 天執行計畫</option>
+        <option value="10">11. 一句話願景</option>
+      </select>
+      <button id="prev" type="button" aria-label="上一頁">上一頁</button>
+      <div class="counter" aria-live="polite"><span id="cur">1</span> / <span id="total">11</span></div>
+      <button id="next" type="button" aria-label="下一頁">下一頁</button>
+      <button id="fs" type="button" aria-label="切換全螢幕">全螢幕</button>
+    </nav>
+  </header>
+
+  <!-- 頂部進度條 -->
+  <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="11" aria-valuenow="1" id="progressTrack">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- 投影片主視窗 -->
+  <main class="slides-viewport" id="slidesViewport">
+
+    <!-- 第 1 頁：封面 -->
+    <section class="slide active" data-title="公司簡介">
+      <div class="kicker">COMPANY INTRO</div>
+      <h2>Jvj：一個人加 AI，<br>做出讓人想再玩一下的小遊戲</h2>
+      <p class="lead">Jvj 是一間一人 AI 遊戲公司。老闆負責決定「什麼好玩、什麼該做」，AI 負責把想法快速做成真的可以玩的遊戲。</p>
+      <div class="pill-row">
+        <span class="pill">一人公司</span>
+        <span class="pill">AI 協作製作</span>
+        <span class="pill">手機可玩網頁遊戲</span>
+        <span class="pill">小而快的試玩迭代</span>
+      </div>
+      <div class="footer-note">提示：可用鍵盤左右鍵翻頁、按 F 全螢幕，或直接列印成 PDF。</div>
+    </section>
+
+    <!-- 第 2 頁：我們服務的人 -->
+    <section class="slide" data-title="我們服務的人">
+      <div class="kicker">THE PROBLEM</div>
+      <h2>我們服務的人</h2>
+      <p class="big-quote">「像我一樣，在等公車、上廁所、休息時，想拿手機玩一下，但又不想耽誤正事的人。」</p>
+      <div class="grid">
+        <div class="box">
+          <h3>他們要的是</h3>
+          <p>不用安裝、打開就能玩、一關一兩分鐘，玩完有放鬆感，不會拖太久。</p>
+        </div>
+        <div class="box">
+          <h3>他們不想要</h3>
+          <p>太長的教學、太重的下載、太花時間的關卡，或玩完只覺得浪費時間。</p>
+        </div>
+        <div class="box">
+          <h3>Jvj 的做法</h3>
+          <p>把遊戲做成最輕的形式：一個手機打得開的網頁檔，隨手就能玩一局。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 3 頁：公司的運作方式 -->
+    <section class="slide" data-title="公司的運作方式">
+      <div class="kicker">HOW IT WORKS</div>
+      <h2>公司的運作方式</h2>
+      <p class="lead">核心不是一次做一個大遊戲，而是用很小的成本，持續產生新點子、快速試玩、留下真正好玩的版本。</p>
+      <div class="flow">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>定時生成小遊戲</h3>
+          <p>AI 持續產出新的小遊戲原型，題材小、做得快、好測試。</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>老闆親自試玩</h3>
+          <p>由老闆實際玩過，判斷好不好玩、會不會玩太久、值不值得繼續。</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>收集玩家回饋</h3>
+          <p>把覺得不錯的版本拿給周圍的人玩，收集星等與文字回饋。</p>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step">
+          <div class="num">4</div>
+          <h3>上架好作品</h3>
+          <p>把真的受歡迎的版本上架，累積可長期被遊玩的作品，製造被動收入。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 4 頁：誰做哪一段 -->
+    <section class="slide" data-title="誰做哪一段">
+      <div class="kicker">WHO DOES WHAT</div>
+      <h2>誰做哪一段</h2>
+      <p class="lead">這間公司只有一個人加一個 AI，所以每一段由誰做，一定要講清楚。</p>
+      <div class="split">
+        <div class="box">
+          <h3>AI 做</h3>
+          <p>產出遊戲原型、寫程式、畫美術、排版，一次交出一個打開就能玩的版本。</p>
+        </div>
+        <div class="box">
+          <h3>我做</h3>
+          <p>決定要做什麼題目、親自試玩、判斷好不好玩、決定哪一個可以上架。</p>
+        </div>
+      </div>
+      <div class="box warm-accent" style="margin-top: 16px;">
+        <h3>停下來等我的那一下</h3>
+        <p>上架。遊戲一放出去就是我的名字，這一下不交給 AI 自己按。</p>
+      </div>
+    </section>
+
+    <!-- 第 5 頁：兩道品質門檻 -->
+    <section class="slide" data-title="兩道品質門檻">
+      <div class="kicker">QUALITY GATES</div>
+      <h2>兩道品質門檻：避免量產垃圾</h2>
+      <p class="lead">AI 生成很快，但「做得快」不等於「值得上架」。每一款原型都必須通過兩道關卡，未達標就果斷淘汰。</p>
+      <div class="grid two">
+        <div class="box">
+          <span class="tag now">第一道｜手感把關</span>
+          <h3>老闆 3 分鐘手感門檻</h3>
+          <p>3 秒內看得懂怎麼玩、單手滑動順手、一局 1~2 分鐘有爽感，自己不想再玩第二局就直接淘汰。</p>
+        </div>
+        <div class="box">
+          <span class="tag next">第二道｜外部驗證</span>
+          <h3>真人玩家星等驗證</h3>
+          <p>透過專屬回饋頁收集 1~4 星評價與文字建議；平均 3 星以上且出現「想再玩」回饋才進入上架名單。</p>
+        </div>
+      </div>
+      <div class="footer-note">核心紀律：寧可淘汰 9 個原型，只上架 1 個真正讓人想重玩的小遊戲。</div>
+    </section>
+
+    <!-- 第 6 頁：目前已經做出來的東西 -->
+    <section class="slide" data-title="目前已完成的東西">
+      <div class="kicker">WHAT WE HAVE NOW</div>
+      <h2>目前已經做出來的東西</h2>
+      <div class="grid two">
+        <div class="box">
+          <span class="tag now">已完成</span>
+          <h3>星星快遞（可玩的網頁遊戲）</h3>
+          <ul>
+            <li>手機打開就能玩，不用安裝、不用網路</li>
+            <li>三個關卡：30 / 40 / 50 顆星星</li>
+            <li>左右滑動接星星，接到炸彈會扣心</li>
+            <li>老闆已親自試玩三關，約 3 到 4 分鐘</li>
+          </ul>
+          <button type="button" class="btn-accent" id="jumpToDemo">▶ 前往下一頁看實機遊玩影片</button>
+        </div>
+        <div class="box">
+          <span class="tag now">已完成</span>
+          <h3>客人回饋頁</h3>
+          <ul>
+            <li>可選 1 到 4 顆星</li>
+            <li>可填文字回饋</li>
+            <li>一鍵複製回饋內容，方便回傳</li>
+            <li>用來驗證「玩家真的覺得好玩嗎」</li>
+          </ul>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="metric">3</div>
+          <div class="metric-label">已做出的關卡數</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric">3-4 分</div>
+          <div class="metric-label">完整試玩時間</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric">1 個人 + AI</div>
+          <div class="metric-label">完成製作與迭代</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 7 頁：實機遊玩展示（Live Demo） -->
+    <section class="slide demo-slide" data-title="實機遊玩展示">
+      <div class="demo-layout">
+        <!-- 左欄：直立式手機外框與影片播放器 -->
+        <div class="phone-stage">
+          <div class="phone-frame" id="phoneFrame" title="可將本機 video_1.mp4 直接拖曳至此播放">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <!-- 真實實機錄影 -->
+              <video id="demoVideo" src="./video_1.mp4" playsinline loop muted controls preload="metadata"></video>
+
+              <!-- 智慧預覽備援層：當 ./video_1.mp4 尚未部署時自動呈現動態模擬畫面 -->
+              <div class="video-fallback" id="videoFallback">
+                <canvas id="fallbackCanvas" aria-label="星星快遞實機畫面預覽"></canvas>
+                <div class="fallback-overlay">
+                  <button type="button" class="fallback-btn" id="pickVideoBtn">📂 載入本機 video_1.mp4 預覽</button>
+                  <div class="fallback-hint">部署時將 video_1.mp4 放同資料夾即自動播放（也支援直接拖曳影片至此）</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 隱藏的本機影片選取器 -->
+          <input type="file" id="videoFileInput" accept="video/*" style="display:none;">
+
+          <!-- 迷你播放控制列（載入真實影片時顯示） -->
+          <div class="video-toolbar hidden" id="videoToolbar">
+            <button type="button" class="mini-btn" id="btnPlayPause">暫停</button>
+            <button type="button" class="mini-btn" id="btnMute">開啟聲音</button>
+            <button type="button" class="mini-btn" id="btnSpeed">1x 速度</button>
+            <button type="button" class="mini-btn" id="btnSwapVideo">更換影片</button>
+          </div>
+        </div>
+
+        <!-- 右欄：實機遊玩亮點說明 -->
+        <div class="demo-info">
+          <div class="kicker">LIVE DEMO｜22 秒實機錄影</div>
+          <h2>《星星快遞》手機實機遊玩</h2>
+          <p class="lead">實際在手機瀏覽器打開運作的畫面，從開啟到進入第 1 關零教學門檻。</p>
+
+          <div class="highlight-stack">
+            <div class="highlight-card">
+              <div class="highlight-icon" aria-hidden="true">⚡</div>
+              <div>
+                <h3>零下載、瀏覽器即開即玩</h3>
+                <p>直接於手機瀏覽器（GitHub Pages）執行，不需要透過 App Store 安裝，等車 10 秒內就能開局。</p>
+              </div>
+            </div>
+
+            <div class="highlight-card">
+              <div class="highlight-icon" aria-hidden="true">🛸</div>
+              <div>
+                <h3>單指直覺操作與爽快回饋</h3>
+                <p>畫面中央一句提示「左右滑動接星星，炸彈別碰！」，操控幽浮接星跳出 +1 金色粒子特效，躲避炸彈維持愛心。</p>
+              </div>
+            </div>
+
+            <div class="highlight-card">
+              <div class="highlight-icon" aria-hidden="true">⏱</div>
+              <div>
+                <h3>清晰節奏與短局目標</h3>
+                <p>上方 HUD 即時顯示愛心血量、關卡進度（0/30 第 1 關）與計時器，讓玩家在 1~2 分鐘內完成一關並獲得成就感。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pill-row">
+            <span class="pill">實機環境：Android 手機瀏覽器</span>
+            <span class="pill">操作方式：單指左右滑動</span>
+            <span class="pill">影片檔名：video_1.mp4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 8 頁：通路與變現模式 -->
+    <section class="slide" data-title="通路與變現模式">
+      <div class="kicker">DISTRIBUTION &amp; MONETIZATION</div>
+      <h2>通路與變現模式</h2>
+      <p class="lead">好玩的網頁小遊戲如何被看見，並逐步轉化為可累積的被動收入？</p>
+      <div class="grid">
+        <div class="box">
+          <span class="tag now">階段一</span>
+          <h3>輕量驗證通路</h3>
+          <p>GitHub Pages 自架連結、社群與親友群組、itch.io 獨立遊戲站，零上架費快速收集真實數據。</p>
+        </div>
+        <div class="box">
+          <span class="tag next">階段二</span>
+          <h3>平台流量分潤</h3>
+          <p>將高留存作品投稿至 Poki、CrazyGames 等大型網頁遊戲平台，借力現成全球流量換取廣告分潤。</p>
+        </div>
+        <div class="box">
+          <span class="tag next">階段三</span>
+          <h3>溫和變現設計</h3>
+          <p>採用不打斷手感的激勵式廣告（如看廣告復活或解鎖造型）與創作者贊助，守住「短時放鬆」的核心體驗。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 9 頁：誠實盤點與風險防範 -->
+    <section class="slide" data-title="誠實盤點與風險">
+      <div class="kicker">REALITY CHECK &amp; RISKS</div>
+      <h2>誠實盤點與風險防範</h2>
+      <p class="lead">一人 AI 公司雖然成本極低，但依然有三個必須提前防範的現實風險。</p>
+      <div class="grid">
+        <div class="box">
+          <span class="tag danger">風險 1</span>
+          <h3>AI 產出同質化</h3>
+          <p>對應做法：題材、關卡節奏與手感調校由老闆主導，不盲目堆疊換皮遊戲。</p>
+        </div>
+        <div class="box">
+          <span class="tag danger">風險 2</span>
+          <h3>做出來卻沒人玩</h3>
+          <p>對應做法：設計一鍵分享分數與短影片實機展示，搭配多款作品矩陣互相導流。</p>
+        </div>
+        <div class="box">
+          <span class="tag danger">風險 3</span>
+          <h3>手機相容與品質漏洞</h3>
+          <p>對應做法：堅持「上架前停下來人工實機把關」，每款必測手機觸控、音效與斷網表現。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 10 頁：90 天執行計畫 -->
+    <section class="slide" data-title="90 天執行計畫">
+      <div class="kicker">90-DAY ROADMAP</div>
+      <h2>下一步：90 天執行計畫</h2>
+      <p class="lead">從「做出第一款《星星快遞》」邁向「穩定產出與驗證變現」的三階段節奏。</p>
+      <div class="grid">
+        <div class="box">
+          <span class="tag now">Day 1–30</span>
+          <h3>跑通流程</h3>
+          <p>收集《星星快遞》首批 20 份真實回饋並優化手感；固定 AI 生成到試玩的標準提示詞與工作流。</p>
+        </div>
+        <div class="box">
+          <span class="tag next">Day 31–60</span>
+          <h3>穩定產出</h3>
+          <p>建立每 1~2 週產出 1 款新原型的節奏，篩選留下 2~3 款高分作品上架網頁遊戲平台。</p>
+        </div>
+        <div class="box">
+          <span class="tag next">Day 61–90</span>
+          <h3>數據與變現</h3>
+          <p>追蹤點擊、完關率與重玩意願，針對表現最好的作品導入輕量分潤機制，驗證第一筆被動收入。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 11 頁：一句話願景 -->
+    <section class="slide" data-title="一句話願景">
+      <div class="kicker">ONE-LINE VISION</div>
+      <h2>Jvj 的一句話願景</h2>
+      <p class="big-quote">定時生成小遊戲給老闆試玩，<br>覺得不錯就上架，<br>讓好玩的點子慢慢變成被動收入。</p>
+      <div class="split">
+        <div class="box">
+          <h3>老闆負責</h3>
+          <p>決定什麼值得做、什麼真的好玩、什麼可以交給客人。</p>
+        </div>
+        <div class="box">
+          <h3>AI 負責</h3>
+          <p>快速把點子做成可玩的版本，讓公司可以一直試、一直出新東西。</p>
+        </div>
+      </div>
+      <div class="footer-note">Jvj 一人 AI 遊戲公司｜目前已有可玩成品與實機錄影：星星快遞</div>
+    </section>
+
+  </main>
+
+  <!-- 底部圓點跳頁列 -->
+  <div class="dots" id="dots" role="tablist" aria-label="投影片頁碼導覽"></div>
+</div>
+
+<script>
+  /**
+   * Jvj 公司簡報控制模組
+   * 包含：11 頁導覽、鍵盤與手勢翻頁、Slide 7 實機影片自動播放／暫停、本機檔案載入與 Canvas 備援動畫
+   */
+  (function () {
+    const DEMO_SLIDE_INDEX = 6; // Slide 7 (0-based)
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+
+    // 導覽元件
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const fsBtn = document.getElementById('fs');
+    const curEl = document.getElementById('cur');
+    const totalEl = document.getElementById('total');
+    const tocSelect = document.getElementById('toc');
+    const progressFill = document.getElementById('progressFill');
+    const progressTrack = document.getElementById('progressTrack');
+    const dotsContainer = document.getElementById('dots');
+    const viewport = document.getElementById('slidesViewport');
+    const jumpToDemoBtn = document.getElementById('jumpToDemo');
+
+    // Slide 7 影片與備援元件
+    const demoVideo = document.getElementById('demoVideo');
+    const videoFallback = document.getElementById('videoFallback');
+    const videoToolbar = document.getElementById('videoToolbar');
+    const phoneFrame = document.getElementById('phoneFrame');
+    const pickVideoBtn = document.getElementById('pickVideoBtn');
+    const videoFileInput = document.getElementById('videoFileInput');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const btnMute = document.getElementById('btnMute');
+    const btnSpeed = document.getElementById('btnSpeed');
+    const btnSwapVideo = document.getElementById('btnSwapVideo');
+    const fallbackCanvas = document.getElementById('fallbackCanvas');
+
+    let currentIndex = 0;
+    let isRealVideoLoaded = false;
+    let currentObjectUrl = null;
+    let canvasAnimId = null;
+
+    // =========================================
+    // 1. 初始化頁碼與圓點
+    // =========================================
+    totalEl.textContent = total;
+    slides.forEach((slide, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `跳至第 ${idx + 1} 頁：${slide.dataset.title || ''}`);
+      dot.addEventListener('click', () => goToSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = Array.from(dotsContainer.querySelectorAll('.dot'));
+
+    // =========================================
+    // 2. 影片載入與狀態管理
+    // =========================================
+    function showRealVideo() {
+      isRealVideoLoaded = true;
+      videoFallback.classList.remove('visible');
+      videoToolbar.classList.remove('hidden');
+      stopFallbackCanvas();
+      syncVideoToolbar();
+      if (currentIndex === DEMO_SLIDE_INDEX) {
+        demoVideo.play().catch(() => {});
+      }
+    }
+
+    function showFallbackPreview() {
+      isRealVideoLoaded = false;
+      videoFallback.classList.add('visible');
+      videoToolbar.classList.add('hidden');
+      if (currentIndex === DEMO_SLIDE_INDEX) {
+        startFallbackCanvas();
+      }
+    }
+
+    function syncVideoToolbar() {
+      btnPlayPause.textContent = demoVideo.paused ? '播放' : '暫停';
+      btnMute.textContent = demoVideo.muted ? '開啟聲音' : '靜音';
+      btnSpeed.textContent = `${demoVideo.playbackRate}x 速度`;
+    }
+
+    demoVideo.addEventListener('loadeddata', showRealVideo);
+    demoVideo.addEventListener('error', showFallbackPreview);
+    demoVideo.addEventListener('play', syncVideoToolbar);
+    demoVideo.addEventListener('pause', syncVideoToolbar);
+    demoVideo.addEventListener('volumechange', syncVideoToolbar);
+
+    // 載入本機選擇或拖曳的影片檔
+    function loadLocalVideoFile(file) {
+      if (!file || !file.type.startsWith('video/')) return;
+      if (currentObjectUrl) {
+        URL.revokeObjectURL(currentObjectUrl);
+      }
+      currentObjectUrl = URL.createObjectURL(file);
+      demoVideo.src = currentObjectUrl;
+      demoVideo.load();
+    }
+
+    pickVideoBtn.addEventListener('click', () => videoFileInput.click());
+    btnSwapVideo.addEventListener('click', () => videoFileInput.click());
+    videoFileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        loadLocalVideoFile(e.target.files[0]);
+      }
+      e.target.value = '';
+    });
+
+    // 拖曳影片到手機外框即可預覽
+    ['dragenter', 'dragover'].forEach((evt) => {
+      phoneFrame.addEventListener(evt, (e) => {
+        e.preventDefault();
+        phoneFrame.classList.add('drag-over');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      phoneFrame.addEventListener(evt, (e) => {
+        e.preventDefault();
+        phoneFrame.classList.remove('drag-over');
+      });
+    });
+    phoneFrame.addEventListener('drop', (e) => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) loadLocalVideoFile(file);
+    });
+
+    // 迷你工具列控制
+    btnPlayPause.addEventListener('click', () => {
+      if (demoVideo.paused) {
+        demoVideo.play().catch(() => {});
+      } else {
+        demoVideo.pause();
+      }
+    });
+
+    btnMute.addEventListener('click', () => {
+      demoVideo.muted = !demoVideo.muted;
+      syncVideoToolbar();
+    });
+
+    btnSpeed.addEventListener('click', () => {
+      demoVideo.playbackRate = demoVideo.playbackRate === 1 ? 1.5 : 1;
+      syncVideoToolbar();
+    });
+
+    // =========================================
+    // 3. 換頁核心邏輯
+    // =========================================
+    function goToSlide(index) {
+      if (index < 0 || index >= total) return;
+      const prevIndex = currentIndex;
+      currentIndex = index;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentIndex);
+        if (i === currentIndex) {
+          slide.scrollTop = 0;
+        }
+      });
+
+      curEl.textContent = currentIndex + 1;
+      tocSelect.value = String(currentIndex);
+      const percent = ((currentIndex + 1) / total) * 100;
+      progressFill.style.width = `${percent}%`;
+      progressTrack.setAttribute('aria-valuenow', String(currentIndex + 1));
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === total - 1;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+
+      // 管理 Slide 7 影片與 Canvas 動畫效能
+      if (currentIndex === DEMO_SLIDE_INDEX) {
+        if (isRealVideoLoaded) {
+          demoVideo.play().catch(() => {});
+        } else {
+          startFallbackCanvas();
+        }
+      } else if (prevIndex === DEMO_SLIDE_INDEX) {
+        demoVideo.pause();
+        stopFallbackCanvas();
+      }
+    }
+
+    // =========================================
+    // 4. 全螢幕與按鍵／觸控操作
+    // =========================================
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      } catch (err) {
+        console.warn('無法切換全螢幕：', err);
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      fsBtn.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
+    });
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+    fsBtn.addEventListener('click', toggleFullscreen);
+    if (jumpToDemoBtn) {
+      jumpToDemoBtn.addEventListener('click', () => goToSlide(DEMO_SLIDE_INDEX));
+    }
+
+    tocSelect.addEventListener('change', (e) => {
+      goToSlide(Number(e.target.value));
+      e.target.blur();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+
+      switch (e.key) {
+        case 'ArrowRight':
+        case 'PageDown':
+        case ' ':
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+          break;
+        case 'ArrowLeft':
+        case 'PageUp':
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+          break;
+        case 'Home':
+          e.preventDefault();
+          goToSlide(0);
+          break;
+        case 'End':
+          e.preventDefault();
+          goToSlide(total - 1);
+          break;
+        case 'f':
+        case 'F':
+          e.preventDefault();
+          toggleFullscreen();
+          break;
+      }
+    });
+
+    // 手機左右滑動翻頁（避開影片與控制元件）
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let ignoreSwipe = false;
+
+    viewport.addEventListener('touchstart', (e) => {
+      const target = e.target;
+      ignoreSwipe = Boolean(target.closest('video, button, select, .video-toolbar, .fallback-overlay'));
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', (e) => {
+      if (ignoreSwipe) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0) goToSlide(currentIndex + 1);
+        else goToSlide(currentIndex - 1);
+      }
+    }, { passive: true });
+
+    // =========================================
+    // 5. Slide 7《星星快遞》Canvas 動態模擬預覽
+    // =========================================
+    const ctx = fallbackCanvas.getContext('2d');
+    const bgStars = Array.from({ length: 34 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.7 + Math.random() * 1.4,
+      a: 0.25 + Math.random() * 0.65
+    }));
+
+    let demoTime = 0;
+    let caughtCount = 11;
+    let popups = [];
+    const fallingItems = [
+      { type: 'star', x: 0.26, y: 0.12, speed: 0.24 },
+      { type: 'star', x: 0.74, y: 0.48, speed: 0.23 },
+      { type: 'bomb', x: 0.48, y: 0.28, speed: 0.21 }
+    ];
+
+    function drawFivePointStar(c, cx, cy, outerR, innerR) {
+      c.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const angle = (Math.PI / 5) * i - Math.PI / 2;
+        const r = i % 2 === 0 ? outerR : innerR;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.closePath();
+    }
+
+    function renderFallbackFrame() {
+      const rect = fallbackCanvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(180, Math.floor(rect.width));
+      const h = Math.max(360, Math.floor(rect.height));
+
+      if (fallbackCanvas.width !== w * dpr || fallbackCanvas.height !== h * dpr) {
+        fallbackCanvas.width = w * dpr;
+        fallbackCanvas.height = h * dpr;
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      demoTime += 0.016;
+
+      // 深藍夜空背景
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#0d1126');
+      grad.addColorStop(1, '#1a2147');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 背景閃爍星點
+      bgStars.forEach((s) => {
+        ctx.fillStyle = `rgba(220, 232, 255, ${s.a})`;
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 右上角發光滿月
+      const moonX = w * 0.82;
+      const moonY = h * 0.16;
+      const moonGlow = ctx.createRadialGradient(moonX, moonY, 6, moonX, moonY, 32);
+      moonGlow.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+      moonGlow.addColorStop(0.5, 'rgba(215, 228, 255, 0.35)');
+      moonGlow.addColorStop(1, 'rgba(215, 228, 255, 0)');
+      ctx.fillStyle = moonGlow;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 32, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 頂部 HUD 列
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillStyle = '#ff6b81';
+      ctx.fillText('♥♥♥', 12, 42);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('♥', 40, 42);
+
+      ctx.fillStyle = '#ffd37a';
+      ctx.fillText(`★ ${caughtCount}/30 第1關`, w * 0.34, 42);
+      ctx.fillStyle = '#dce3ff';
+      ctx.fillText('⏱ 0:20', w - 48, 42);
+
+      // 幽浮左右移動（追星避炸彈）
+      const ufoX = w * (0.5 + 0.3 * Math.sin(demoTime * 1.45));
+      const ufoY = h * 0.72;
+
+      // 掉落物更新與繪製
+      fallingItems.forEach((item) => {
+        item.y += item.speed * 0.016;
+        const ix = item.x * w;
+        const iy = item.y * h;
+
+        // 簡易接星判定
+        if (item.type === 'star' && Math.abs(ix - ufoX) < 28 && Math.abs(iy - ufoY) < 24) {
+          item.y = 0.08;
+          item.x = 0.18 + Math.random() * 0.64;
+          caughtCount = caughtCount >= 30 ? 1 : caughtCount + 1;
+          popups.push({ x: ufoX, y: ufoY - 22, life: 1 });
+        } else if (item.y > 0.88) {
+          item.y = 0.08;
+          item.x = 0.18 + Math.random() * 0.64;
+        }
+
+        if (item.type === 'star') {
+          ctx.save();
+          ctx.shadowColor = '#ffd37a';
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = '#ffd84d';
+          ctx.strokeStyle = '#ff9f1a';
+          ctx.lineWidth = 1.5;
+          drawFivePointStar(ctx, ix, iy, 12, 5.5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          // 黑色炸彈與橘色引信火花
+          ctx.save();
+          ctx.fillStyle = '#1b1d2e';
+          ctx.strokeStyle = '#ff6b81';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(ix, iy, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = '#ffb142';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(ix + 2, iy - 12);
+          ctx.quadraticCurveTo(ix + 8, iy - 19, ix + 3, iy - 22);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ff5252';
+          ctx.beginPath();
+          ctx.arc(ix + 3, iy - 22, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+
+      // 繪製幽浮光束與外星人飛碟
+      ctx.fillStyle = 'rgba(125, 183, 255, 0.18)';
+      ctx.beginPath();
+      ctx.moveTo(ufoX - 14, ufoY + 6);
+      ctx.lineTo(ufoX + 14, ufoY + 6);
+      ctx.lineTo(ufoX + 26, ufoY + 38);
+      ctx.lineTo(ufoX - 26, ufoY + 38);
+      ctx.closePath();
+      ctx.fill();
+
+      // 綠色小外星人
+      ctx.fillStyle = '#7cf0c5';
+      ctx.beginPath();
+      ctx.arc(ufoX, ufoY - 7, 8, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = '#0b1020';
+      ctx.beginPath();
+      ctx.arc(ufoX - 3, ufoY - 9, 1.3, 0, Math.PI * 2);
+      ctx.arc(ufoX + 3, ufoY - 9, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 玻璃罩與碟身
+      ctx.fillStyle = 'rgba(180, 215, 255, 0.35)';
+      ctx.beginPath();
+      ctx.arc(ufoX, ufoY - 5, 13, Math.PI, 0);
+      ctx.fill();
+
+      ctx.fillStyle = '#7c8db5';
+      ctx.beginPath();
+      ctx.ellipse(ufoX, ufoY, 22, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // +1 金色得分跳字
+      popups = popups.filter((p) => p.life > 0);
+      popups.forEach((p) => {
+        ctx.fillStyle = `rgba(255, 211, 122, ${p.life})`;
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('+1', p.x - 8, p.y);
+        p.y -= 0.9;
+        p.life -= 0.03;
+      });
+
+      canvasAnimId = requestAnimationFrame(renderFallbackFrame);
+    }
+
+    function startFallbackCanvas() {
+      if (canvasAnimId || isRealVideoLoaded) return;
+      renderFallbackFrame();
+    }
+
+    function stopFallbackCanvas() {
+      if (canvasAnimId) {
+        cancelAnimationFrame(canvasAnimId);
+        canvasAnimId = null;
+      }
+    }
+
+    // 初始化第一頁
+    goToSlide(0);
+  })();
+</script>
+
+</body>
+</html>oot{
     --bg:#0f1221; --card:#181c31; --ink:#eef1ff; --muted:#aab1d6;
     --accent:#7cf0c5; --accent2:#7db7ff; --warm:#ffd37a; --line:#2a2f4a;
   }
